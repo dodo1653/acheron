@@ -6,6 +6,8 @@ Connect Phantom. Your SOL crosses to Elysium as HYPE (through [Relay](https://re
 
 Live: https://useacheron.vercel.app
 
+$ACHERON: `ACHERoxpbSytUZemNa34RzUBbgNhSXTAJMraB9VY6YFd`
+
 ## How it works
 
 | | |

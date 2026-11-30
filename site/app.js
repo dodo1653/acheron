@@ -10,7 +10,7 @@
   const GAS_SOL = 0.012, KEEP_HYPE = 0.004      // what crosses on top of the dev buy, and what the wallet keeps for gas and claims
 
   if (C.x) { $('xl').href = C.x; $('xl').hidden = false }
-  if (C.ca) { $('ca').hidden = false; $('caT').textContent = short(C.ca); $('ca').onclick = () => copy(C.ca, 'CA') }
+  if (C.ca) { $('ca').hidden = false; $('caT').textContent = C.ca; $('ca').onclick = () => copy(C.ca, 'CA') }
 
   // ------------------------------------------------------------ sheets + intro / panel
   document.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => { $(b.dataset.open).hidden = false; if (b.dataset.open === 'mine') drawMine() }))
