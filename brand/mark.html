@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>acheron mark</title>
+<style>
+@font-face{font-family:IS;src:url(InstrumentSerif-400.woff2) format('woff2')}
+html,body{margin:0;background:#060606;overflow:hidden}
+#s{position:relative;overflow:hidden;background:#060606}
+#s .art{position:absolute;inset:0;background:url(eng.jpg) no-repeat;background-size:cover}
+#s .vig{position:absolute;inset:0;background:radial-gradient(120% 95% at var(--vx,50%) var(--vy,50%),transparent 35%,#060606f2 100%)}
+#s .shade{position:absolute;inset:0}
+.mark{position:absolute;color:#fff}
+.word{position:absolute;color:#fff;font-family:IS,serif;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.line{position:absolute;color:#ffffffc8;font:400 1px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.02em}
+</style></head><body>
+<div id="s"><div class="art"></div><div class="shade" id="shade"></div><div class="vig"></div></div>
+<script>
+// renders the Acheron brand: ?mode=avatar|ticker|banner|og (Doré, Inferno plate 9, public domain; mark = the hull as an arc, crossed by the oar)
+const Q = new URLSearchParams(location.search), mode = Q.get('mode') || 'avatar'
+const SIZE = { avatar: [1000, 1000], ticker: [1000, 1000], banner: [1500, 500], og: [1200, 630] }[mode], [W, H] = SIZE
+const s = document.getElementById('s'); s.style.width = W + 'px'; s.style.height = H + 'px'
+const art = s.querySelector('.art')
+const MARK = (px, sw = 7) => `<svg width="${px}" height="${px}" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M10 54 Q50 86 90 54" stroke-width="${sw}"/><path d="M28 18 L74 86" stroke-width="${sw}"/></svg>`
+if (mode === 'avatar' || mode === 'ticker') {
+  // centred on Charon and the boat; the mark sits over him, white, like Montra's mark over its columns
+  art.style.backgroundSize = '150%'; art.style.backgroundPosition = '64% 58%'
+  s.style.setProperty('--vx', '50%'); s.style.setProperty('--vy', '52%')
+  document.getElementById('shade').style.background = '#06060673'
+  s.insertAdjacentHTML('beforeend', `<div class="word" style="left:0;right:0;text-align:center;top:${H * 0.1}px;font-size:${H * 0.74}px;text-shadow:0 0 60px #000c">a</div>`)
+}
+if (mode === 'banner' || mode === 'og') {
+  const wide = mode === 'banner'
+  const sc = (H / (2072 * 0.66)), dw = 1786 * sc, dh = 2072 * sc
+  art.style.backgroundSize = `${dw}px ${dh}px`; art.style.backgroundPosition = `${W * (wide ? 0.74 : 0.7) - dw * 0.6}px ${-dh * 0.3}px`
+  { const L = W * (wide ? 0.74 : 0.7) - dw * 0.6, R = L + dw, f = dw * 0.22, m = `linear-gradient(90deg, transparent ${L}px, #000 ${L + f}px, #000 ${R - f}px, transparent ${R}px), linear-gradient(180deg, #000 70%, transparent 100%)`; art.style.webkitMaskImage = art.style.maskImage = m; art.style.webkitMaskComposite = 'source-in'; art.style.maskComposite = 'intersect' }
+  s.style.setProperty('--vx', '68%'); s.style.setProperty('--vy', '55%')
+  document.getElementById('shade').style.background = 'linear-gradient(90deg,#060606e6 0%,#060606a0 38%,#06060610 70%)'
+  s.insertAdjacentHTML('beforeend', `<div class="word" style="left:${W * 0.06}px;top:${H * (wide ? 0.26 : 0.3)}px;font-size:${H * (wide ? 0.42 : 0.3)}px">acheron</div>`
+    + `<div class="line" style="left:${W * 0.063}px;top:${H * (wide ? 0.74 : 0.66)}px;font-size:${H * (wide ? 0.05 : 0.04)}px">Launch on Elysium with SOL.</div>`)
+}
+document.fonts.ready.then(() => setTimeout(() => { window.READY = true }, 300))
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>acheron · launch on Elysium with SOL</title>
+<meta name="description" content="Connect Phantom. Your SOL crosses to Elysium as HYPE and your coin launches on Montra, in one go. No EVM wallet, no bridge.">
+<meta property="og:title" content="acheron"><meta property="og:description" content="Launch on Elysium with SOL."><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060606"><link rel="icon" href="/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=2">
+</head><body>
+<div class="art" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="/">acheron</a>
+  <nav>
+    <button class="nl" data-open="how">How it works</button>
+    <button class="nl" data-open="mine">Your crossings<i id="mineN" hidden></i></button>
+    <a class="nl" id="xl" target="_blank" rel="noopener" hidden>X</a>
+    <button class="ca" id="ca" hidden><span>$ACHERON</span><b id="caT"></b></button>
+  </nav>
+</header>
+
+<main class="stage">
+  <section class="intro" id="intro">
+    <p class="kicker"><img src="/assets/sol.png" alt=""> Solana <span>→</span> <img src="/assets/ely.png" alt=""> Elysium</p>
+    <h1>acheron</h1>
+    <p class="lead">Launch on Elysium with SOL.</p>
+    <p class="sub">Connect Phantom. Your SOL crosses to Elysium as HYPE and your coin launches on Montra, the house of all launches, in one go. No EVM wallet. No bridge.</p>
+    <div class="cta"><button class="btn primary" id="start" type="button">Launch a coin</button><button class="btn ghost" data-open="how" type="button">How it works</button></div>
+    <dl class="facts"><div><dt>You pay in</dt><dd>SOL</dd></div><div><dt>Launches on</dt><dd>Montra · Elysium</dd></div><div><dt>Your fee</dt><dd>up to 4.6%</dd></div><div><dt>Gas</dt><dd>≈ 5 cents</dd></div></dl>
+  </section>
+
+  <section class="panel" id="panel" hidden>
+    <div class="ph"><button class="back" id="back" type="button">← Back</button><span class="crumb">New crossing</span></div>
+    <div class="grid">
+      <div class="col">
+        <label class="pic" id="pic"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="file" hidden><img id="picImg" alt="" hidden><span id="picTxt">Picture<small>square, png / jpg / gif</small></span></label>
+        <label class="f">Name<input id="name" maxlength="32" placeholder="The coin's name" autocomplete="off"></label>
+        <label class="f">Ticker<input id="sym" maxlength="10" placeholder="TICKER" autocomplete="off" spellcheck="false"></label>
+        <label class="f">Description <small>optional</small><textarea id="desc" rows="2" maxlength="600" placeholder="One line about it"></textarea></label>
+        <details class="links"><summary>Links <small>optional</small></summary><label class="f">X<input id="x" placeholder="x.com/…"></label><label class="f">Website<input id="web" placeholder="https://…"></label><label class="f">Telegram<input id="tg" placeholder="t.me/…"></label></details>
+      </div>
+      <div class="col">
+        <div class="f">Trading fee<div class="seg" id="fee"><button type="button" data-v="1" class="on">1%</button><button type="button" data-v="2">2%</button><button type="button" data-v="3">3%</button><button type="button" data-v="5">5%</button></div><small id="feeNote"></small></div>
+        <div class="f">Paired with<div class="seg" id="pair"><button type="button" data-v="HYPE" class="on">HYPE</button><button type="button" data-v="KNTQ">KNTQ</button><button type="button" data-v="MONTRA">MONTRA</button></div><small id="pairNote"></small></div>
+        <div class="f">Crossing<div class="seg" id="mode"><button type="button" data-v="open" class="on">In the open</button><button type="button" data-v="unseen" disabled title="Soon">Unseen <em>soon</em></button></div><small>In the open: a fresh Elysium wallet is made for this coin and funded from Phantom. Unseen: funded through Privacy Rings, so nothing links it back to you.</small></div>
+        <label class="f">Dev buy <small>SOL · optional</small><div class="amt"><input id="buy" type="number" min="0" step="0.01" value="0" inputmode="decimal"><span>SOL</span></div></label>
+        <div class="sum" id="sum"></div>
+        <button class="btn primary wide" id="go" type="button">Connect Phantom</button>
+        <ol class="steps" id="steps"><li data-k="pic">Picture</li><li data-k="cross">SOL → HYPE</li><li data-k="launch">Launch on Montra</li><li data-k="live">Live</li></ol>
+        <p class="msg" id="msg"></p>
+      </div>
+    </div>
+    <div class="done" id="done" hidden></div>
+  </section>
+</main>
+
+<footer class="foot">Launches go from a wallet made in your browser straight to Montra's contract on Elysium; SOL crosses through Relay. acheron never holds your funds. Independent; not affiliated with Montra, Kinetiq or Relay. Art: Gustave Doré, <i>Inferno</i>, plate 9 (public domain).</footer>
+
+<div class="sheet" id="how" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><b>Fill in the coin.</b><span>Picture, name, ticker, a fee of 1, 2, 3 or 5% on every trade, and an optional dev buy in SOL.</span></li>
+    <li><b>Approve once in Phantom.</b><span>Your SOL crosses to Elysium as HYPE through Relay, into a fresh wallet made in this browser for this coin.</span></li>
+    <li><b>The coin launches on Montra.</b><span>That wallet launches it in one transaction: the coin, its Uniswap v4 pool against HYPE, and your dev buy. Nobody buys before you.</span></li>
+    <li><b>Keep the key.</b><span>The wallet's key is yours and it claims the coin's fees, in HYPE, any time. Copy it when the coin is live; it is listed under Your crossings.</span></li>
+  </ol>
+  <dl class="facts2"><div><dt>Chain</dt><dd>Elysium, Kinetiq's chain for Hyperliquid</dd></div><div><dt>Launchpad</dt><dd>Montra · 0x38d3…cd15</dd></div><div><dt>Your share</dt><dd>the fee minus Montra's 0.4%</dd></div><div><dt>Crossing</dt><dd>Relay, ~1 s, ≈ $0.10</dd></div><div><dt>Custody</dt><dd>none</dd></div></dl>
+</div></div>
+
+<div class="sheet" id="mine" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>Your crossings</h2>
+  <p class="sheet-sub">Coins launched from this browser. Each has its own wallet; its key claims the fees.</p>
+  <div id="mineList"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/config.js?v=1"></script>
+<script src="/assets/elysium.js?v=2"></script>
+<script src="/app.js?v=2"></script>
+</body></html>

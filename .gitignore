@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+.env*
+launch/
+*.log
+live.jpg
+brand/og_s.jpg
