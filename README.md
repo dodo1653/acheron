@@ -6,7 +6,7 @@ Launch a coin on Meteora, paired with $ACHERON. Every trade on it, up or down, a
 
 Live: https://useacheron.vercel.app
 
-$ACHERON: `ACHERoxpbSytUZemNa34RzUBbgNhSXTAJMraB9VY6YFd`
+$ACHERON: `ACHERx7HN56GcVj7k5npwNaxFRMh5U2Bq2emRq5wvuw4`
 
 ## The lore
 
