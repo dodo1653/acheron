@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>acheron · launch on Elysium with SOL</title>
-<meta name="description" content="Connect Phantom. Your SOL crosses to Elysium as HYPE and your coin launches on Montra, in one go. No EVM wallet, no bridge.">
-<meta property="og:title" content="acheron"><meta property="og:description" content="Launch on Elysium with SOL."><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image">
+<title>acheron · every coin pays the ferryman</title>
+<meta name="description" content="Launch a coin on Meteora, paired with $ACHERON. Every trade on every coin pays a toll in $ACHERON, and the toll is locked away forever.">
+<meta property="og:title" content="acheron"><meta property="og:description" content="Every coin pays the ferryman."><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060606"><link rel="icon" href="/fav.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head><body>
 <div class="art" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
 
 <header class="top">
   <a class="brand" href="/">acheron</a>
   <nav>
+    <button class="nl" data-open="lore">The lore</button>
+    <button class="nl" data-open="river">The river</button>
     <button class="nl" data-open="how">How it works</button>
     <button class="nl" data-open="mine">Your crossings<i id="mineN" hidden></i></button>
     <a class="nl" id="xl" target="_blank" rel="noopener" hidden>X</a>
@@ -23,12 +25,12 @@
 
 <main class="stage">
   <section class="intro" id="intro">
-    <p class="kicker"><img src="/assets/sol.png" alt=""> Solana <span>→</span> <img src="/assets/ely.png" alt=""> Elysium</p>
+    <p class="kicker"><img src="/assets/sol.png" alt=""> Solana <span>·</span> Meteora <span>·</span> paired with $ACHERON</p>
     <h1>acheron</h1>
-    <p class="lead">Launch on Elysium with SOL.</p>
-    <p class="sub">Connect Phantom. Your SOL crosses to Elysium as HYPE and your coin launches on Montra, the house of all launches, in one go. No EVM wallet. No bridge.</p>
-    <div class="cta"><button class="btn primary" id="start" type="button">Launch a coin</button><button class="btn ghost" data-open="how" type="button">How it works</button></div>
-    <dl class="facts"><div><dt>You pay in</dt><dd>SOL</dd></div><div><dt>Launches on</dt><dd>Montra · Elysium</dd></div><div><dt>Your fee</dt><dd>up to 4.6%</dd></div><div><dt>Gas</dt><dd>≈ 5 cents</dd></div></dl>
+    <p class="lead">Every coin pays the ferryman.</p>
+    <p class="sub">Launch a coin on Meteora, paired with $ACHERON. Every trade on it, up or down, alive or dead, pays a toll in $ACHERON, and the toll is locked away forever.</p>
+    <div class="cta"><button class="btn primary" id="start" type="button">Launch a coin</button><button class="btn ghost" data-open="lore" type="button">The lore</button></div>
+    <dl class="facts"><div><dt>Paired with</dt><dd>$ACHERON</dd></div><div><dt>Launches on</dt><dd>Meteora</dd></div><div><dt>Your fee</dt><dd>up to 2%</dd></div><div><dt>Locked by the toll</dt><dd id="tollFact">0 $ACHERON</dd></div></dl>
   </section>
 
   <section class="panel" id="panel" hidden>
@@ -43,12 +45,13 @@
       </div>
       <div class="col">
         <div class="f">Trading fee<div class="seg" id="fee"><button type="button" data-v="1" class="on">1%</button><button type="button" data-v="2">2%</button><button type="button" data-v="3">3%</button><button type="button" data-v="5">5%</button></div><small id="feeNote"></small></div>
-        <div class="f">Paired with<div class="seg" id="pair"><button type="button" data-v="HYPE" class="on">HYPE</button><button type="button" data-v="KNTQ">KNTQ</button><button type="button" data-v="MONTRA">MONTRA</button></div><small id="pairNote"></small></div>
-        <div class="f">Crossing<div class="seg" id="mode"><button type="button" data-v="open" class="on">In the open</button><button type="button" data-v="unseen" disabled title="Soon">Unseen <em>soon</em></button></div><small>In the open: a fresh Elysium wallet is made for this coin and funded from Phantom. Unseen: funded through Privacy Rings, so nothing links it back to you.</small></div>
+        <div class="f">Paired with<div class="seg"><button type="button" class="on" tabindex="-1">$ACHERON</button></div><small>Every coin here is priced in $ACHERON. Buyers pay in SOL: it becomes $ACHERON on the way in, so every buy of every coin buys $ACHERON first.</small></div>
+        <div class="f">Crossing<div class="seg" id="mode"><button type="button" data-v="open" class="on">In the open</button><button type="button" data-v="unseen" disabled title="Soon">Unseen <em>soon</em></button></div><small>In the open: launched from your Phantom wallet. Unseen: launched from a fresh wallet funded through Privacy Rings, so nothing links it back to you.</small></div>
         <label class="f">Dev buy <small>SOL · optional</small><div class="amt"><input id="buy" type="number" min="0" step="0.01" value="0" inputmode="decimal"><span>SOL</span></div></label>
         <div class="sum" id="sum"></div>
-        <button class="btn primary wide" id="go" type="button">Connect Phantom</button>
-        <ol class="steps" id="steps"><li data-k="pic">Picture</li><li data-k="cross">SOL → HYPE</li><li data-k="launch">Launch on Montra</li><li data-k="live">Live</li></ol>
+        <p class="gate" id="gate">Launches open the moment $ACHERON is live on Meteora.</p>
+        <button class="btn primary wide" id="go" type="button" disabled>Opens when $ACHERON is live</button>
+        <ol class="steps" id="steps"><li data-k="pic">Picture</li><li data-k="quote">SOL → $ACHERON</li><li data-k="launch">Launch on Meteora</li><li data-k="live">Live</li></ol>
         <p class="msg" id="msg"></p>
       </div>
     </div>
@@ -56,29 +59,53 @@
   </section>
 </main>
 
-<footer class="foot">Launches go from a wallet made in your browser straight to Montra's contract on Elysium; SOL crosses through Relay. acheron never holds your funds. Independent; not affiliated with Montra, Kinetiq or Relay. Art: Gustave Doré, <i>Inferno</i>, plate 9 (public domain).</footer>
+<footer class="foot">Coins launch from your own wallet straight to Meteora's Dynamic Bonding Curve. The toll's claimer in every coin's config is 1nc1nerator11111111111111111111111111111111, an address no one holds a key to. acheron never holds your funds. Independent; not affiliated with Meteora or Jupiter. Art: Gustave Doré, <i>Inferno</i>, plate 9 (public domain).</footer>
+
+<div class="sheet" id="lore" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>The lore</h2>
+  <div class="lore">
+    <p>Thousands of coins are born on Solana every day. Most die on the bank within hours: rugged, abandoned, forgotten. A coin paired with SOL dies and leaves nothing behind.</p>
+    <p>In the myth, the dead paid a coin to cross the river Acheron. One obol, placed on the tongue, paid to the ferryman. No coin, no crossing.</p>
+    <p><b>On acheron, every coin pays its obol in $ACHERON.</b> A toll is taken from every trade and locked away for good, owed to an address no one holds a key to. A pump pays it. A rug pays it. A coin nobody remembers pays it on its last sell.</p>
+    <p>More coins, more trades, more deaths: less $ACHERON.</p>
+  </div>
+  <table class="vs"><thead><tr><th></th><th>Paired with SOL</th><th>Paired with $ACHERON</th></tr></thead><tbody>
+    <tr><td>When a coin pumps</td><td>nothing happens to SOL</td><td>every buy buys $ACHERON first</td></tr>
+    <tr><td>When a coin dies</td><td>it leaves nothing</td><td>its last sells still pay the toll</td></tr>
+    <tr><td>Trading fees</td><td>all to the dev or the platform</td><td>half to the dev, half locked forever</td></tr>
+    <tr><td>Proof</td><td>trust us</td><td>the toll's claimer is in every coin's config on chain</td></tr>
+  </tbody></table>
+</div></div>
+
+<div class="sheet" id="river" hidden><div class="sheet-in">
+  <button class="x" data-close>×</button>
+  <h2>The river</h2>
+  <p class="sheet-sub" id="riverSum">Every coin paired with $ACHERON, and the toll it has paid.</p>
+  <div id="riverList"></div>
+</div></div>
 
 <div class="sheet" id="how" hidden><div class="sheet-in">
   <button class="x" data-close>×</button>
   <h2>How it works</h2>
   <ol class="how">
     <li><b>Fill in the coin.</b><span>Picture, name, ticker, a fee of 1, 2, 3 or 5% on every trade, and an optional dev buy in SOL.</span></li>
-    <li><b>Approve once in Phantom.</b><span>Your SOL crosses to Elysium as HYPE through Relay, into a fresh wallet made in this browser for this coin.</span></li>
-    <li><b>The coin launches on Montra.</b><span>That wallet launches it in one transaction: the coin, its Uniswap v4 pool against HYPE, and your dev buy. Nobody buys before you.</span></li>
-    <li><b>Keep the key.</b><span>The wallet's key is yours and it claims the coin's fees, in HYPE, any time. Copy it when the coin is live; it is listed under Your crossings.</span></li>
+    <li><b>Approve in Phantom.</b><span>Your dev buy becomes $ACHERON first, then the coin launches on Meteora's Dynamic Bonding Curve, paired with $ACHERON, from your own wallet.</span></li>
+    <li><b>Every trade pays the toll.</b><span>Fees are taken in $ACHERON. Meteora keeps a fifth. Half the rest is yours, claimable any time. The other half is the toll: its claimer is the incinerator address, so it stays locked in the pool forever.</span></li>
+    <li><b>The coin graduates.</b><span>When about 18.2M $ACHERON is in its curve, anyone can press Graduate and it moves to a Meteora DAMM v2 pool, with its liquidity locked.</span></li>
   </ol>
-  <dl class="facts2"><div><dt>Chain</dt><dd>Elysium, Kinetiq's chain for Hyperliquid</dd></div><div><dt>Launchpad</dt><dd>Montra · 0x38d3…cd15</dd></div><div><dt>Your share</dt><dd>the fee minus Montra's 0.4%</dd></div><div><dt>Crossing</dt><dd>Relay, ~1 s, ≈ $0.10</dd></div><div><dt>Custody</dt><dd>none</dd></div></dl>
+  <dl class="facts2"><div><dt>Chain</dt><dd>Solana</dd></div><div><dt>Launchpad</dt><dd>Meteora Dynamic Bonding Curve</dd></div><div><dt>Quote</dt><dd>$ACHERON</dd></div><div><dt>Your share</dt><dd>40% of the fee</dd></div><div><dt>The toll</dt><dd>40% of the fee, locked forever</dd></div><div><dt>Custody</dt><dd>none</dd></div></dl>
 </div></div>
 
 <div class="sheet" id="mine" hidden><div class="sheet-in">
   <button class="x" data-close>×</button>
   <h2>Your crossings</h2>
-  <p class="sheet-sub">Coins launched from this browser. Each has its own wallet; its key claims the fees.</p>
+  <p class="sheet-sub">Coins launched from this browser. Their fees are claimable by the wallet that launched them.</p>
   <div id="mineList"></div>
 </div></div>
 
 <div class="toast" id="toast"></div>
-<script src="/config.js?v=2"></script>
-<script src="/assets/elysium.js?v=2"></script>
-<script src="/app.js?v=6"></script>
+<script src="/config.js?v=3"></script>
+<script src="/assets/acheron.js?v=1"></script>
+<script src="/app.js?v=7"></script>
 </body></html>
